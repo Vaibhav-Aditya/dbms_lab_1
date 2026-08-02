@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab I - Student Database Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Database & Web Systems</h1>
+            <p>Lab Assignment I — Render Deployment</p>
+        </header>
+
+        <!-- Metric Cards -->
+        <main class="grid">
+            <section class="card">
+                <h3>Total Students</h3>
+                <div class="metric-val">{{ total_students }}</div>
+            </section>
+
+            <section class="card">
+                <h3>CSE Students</h3>
+                <div class="metric-val">{{ cs_students }}</div>
+            </section>
+
+            <section class="card">
+                <h3>Avg Student Age</h3>
+                <div class="metric-val">{{ avg_age }} yrs</div>
+            </section>
+        </main>
+
+        <!-- Student Data Table -->
+        <h2 style="margin-bottom: 1rem; color: var(--accent);">First 10 Student Records</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Roll No</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Age</th>
+                        <th>DOB</th>
+                        <th>Stream</th>
+                        <th>Year</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in sample_users %}
+                    <tr>
+                        <td>{{ user.student_id }}</td>
+                        <td>{{ user.roll_no }}</td>
+                        <td>{{ user.first_name }} {{ user.last_name }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.age }}</td>
+                        <td>{{ user.date_of_birth }}</td>
+                        <td>{{ user.stream }}</td>
+                        <td>{{ user.enrollment_year }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>
