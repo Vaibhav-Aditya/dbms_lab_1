@@ -1,17 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lab I - Student Database Dashboard</title>
     <link rel="stylesheet" href="/static/style.css">
 </head>
+
 <body>
 
     <div class="container">
         <header>
-            <h1>Database & Web Systems</h1>
-            <p>Lab Assignment I — Render Deployment</p>
+            <h1>CSE-302: Database Management System</h1>
+            <p>Lab Assignment I</p>
         </header>
 
         <!-- Metric Cards -->
@@ -32,8 +34,55 @@
             </section>
         </main>
 
+        <!-- Pagination Controls Container -->
+        <div class="pagination-container">
+
+            <!-- Rows Per Page Selector -->
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <label for="limit-select" class="pagination-info" style="font-size: 0.9rem;">Rows per page:</label>
+                <select id="limit-select" onchange="changeLimit(this.value)" class="limit-dropdown">
+                    <option value="10" {% if limit==10 %}selected{% endif %}>10</option>
+                    <option value="25" {% if limit==25 %}selected{% endif %}>25</option>
+                    <option value="50" {% if limit==50 %}selected{% endif %}>50</option>
+                    <option value="100" {% if limit==100 %}selected{% endif %}>100</option>
+                </select>
+            </div>
+
+            <!-- Page Info -->
+            <div class="pagination-info">
+                Page <strong>{{ page }}</strong> of <strong>{{ total_pages }}</strong>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="pagination-buttons">
+                {% if page > 1 %}
+                <a href="/?page={{ page - 1 }}&limit={{ limit }}" class="btn-page">&laquo; Previous</a>
+                {% else %}
+                <span class="btn-page btn-disabled">&laquo; Previous</span>
+                {% endif %}
+
+                {% if page < total_pages %} <a href="/?page={{ page + 1 }}&limit={{ limit }}" class="btn-page">Next
+                    &raquo;</a>
+                    {% else %}
+                    <span class="btn-page btn-disabled">Next &raquo;</span>
+                    {% endif %}
+            </div>
+        </div>
+
+        <script>
+            function changeLimit(newLimit) {
+                // Reset to page 1 whenever the limit changes to prevent out-of-bounds offsets
+                window.location.href = `/?page=1&limit=${newLimit}`;
+            }
+        </script>
         <!-- Student Data Table -->
-        <h2 style="margin-bottom: 1rem; color: var(--accent);">First 10 Student Records</h2>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h2 style="color: var(--accent);">Student Records</h2>
+            <span style="color: var(--text-muted); font-size: 0.9rem;">
+                Showing page {{ page }} of {{ total_pages }}
+            </span>
+        </div>
+
         <div class="table-container">
             <table>
                 <thead>
@@ -64,7 +113,30 @@
                 </tbody>
             </table>
         </div>
+
+        <!-- Pagination Controls -->
+        <div class="pagination-container">
+            <div class="pagination-info">
+                Page <strong>{{ page }}</strong> of <strong>{{ total_pages }}</strong>
+            </div>
+
+            <div class="pagination-buttons">
+                {% if page > 1 %}
+                <a href="/?page={{ page - 1 }}&limit={{ limit }}" class="btn-page">&laquo; Previous</a>
+                {% else %}
+                <span class="btn-page btn-disabled">&laquo; Previous</span>
+                {% endif %}
+
+                {% if page < total_pages %} <a href="/?page={{ page + 1 }}&limit={{ limit }}" class="btn-page">Next
+                    &raquo;</a>
+                    {% else %}
+                    <span class="btn-page btn-disabled">Next &raquo;</span>
+                    {% endif %}
+            </div>
+        </div>
+
     </div>
 
 </body>
+
 </html>

@@ -92,7 +92,8 @@ table {
     font-size: 0.95rem;
 }
 
-th, td {
+th,
+td {
     padding: 0.85rem 1.2rem;
     text-align: left;
     border-bottom: 1px solid var(--border);
@@ -123,4 +124,69 @@ td:nth-child(2) {
     font-family: 'Courier New', Courier, monospace;
     font-weight: 600;
     color: var(--accent);
+}
+
+.pagination-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background-color: var(--card-bg, #1e293b);
+    border: 1px solid var(--border, #334155);
+    border-radius: 8px;
+}
+
+.pagination-info {
+    color: var(--text-muted, #94a3b8);
+    font-size: 0.95rem;
+}
+
+.pagination-info strong {
+    color: var(--accent, #38bdf8);
+}
+
+.pagination-buttons {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.btn-page {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background-color: var(--border, #334155);
+    color: var(--text-main, #f8fafc);
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background-color 0.15s ease-in-out;
+}
+
+.btn-page:hover {
+    background-color: var(--accent, #38bdf8);
+    color: #0f172a;
+}
+
+.btn-disabled {
+    opacity: 0.4;
+    pointer-events: none;
+    cursor: not-allowed;
+}
+
+.limit-dropdown {
+    background-color: var(--table-header-bg, #0b1120);
+    color: var(--accent, #38bdf8);
+    border: 1px solid var(--border, #334155);
+    border-radius: 6px;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.15s ease-in-out;
+}
+
+.limit-dropdown:hover, .limit-dropdown:focus {
+    border-color: var(--accent, #38bdf8);
 }
